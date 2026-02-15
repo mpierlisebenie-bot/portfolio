@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="fr" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio — Pierlise Benie Malevo | Réseaux, Systèmes & Développement web</title>
+    <meta name="description" content="Portfolio professionnel de Pierlise Benie Malevo, étudiante passionnée en administration système, réseaux et développement frontend à Dakar, Sénégal. Découvrez ses projets, compétences et expériences." />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Ajout de la police Roboto pour le titre principal -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root{
+            --ink: 10 12 16;
+            --paper: 250 248 244;
+            --muted: 120 128 140;
+            --line: 26 29 35;
+            --accentA: 255 79 129;   /* rose */
+            --accentB: 38 214 176;   /* teal */
+            --accentC: 255 196 61;   /* amber */
+            --accentD: 109 88 255;   /* violet */
+        }
+        html, body { height: 100%; }
+        body{
+            font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+            background:
+                    radial-gradient(1200px 800px at 10% -10%, rgba(255,79,129,.16), transparent 55%),
+                    radial-gradient(900px 700px at 105% 10%, rgba(38,214,176,.15), transparent 55%),
+                    radial-gradient(900px 700px at 40% 105%, rgba(109,88,255,.14), transparent 55%),
+                    linear-gradient(180deg, rgba(250,248,244,1) 0%, rgba(248,246,241,1) 40%, rgba(250,248,244,1) 100%);
+            color: rgb(var(--ink));
+        }
+
+        /* Typography */
+        .font-display{ font-family: "Clash Display", ui-sans-serif, system-ui; }
+        .font-roboto{ font-family: 'Roboto', sans-serif; } /* Classe pour la police Roboto */
+        .tracking-tightish{ letter-spacing: -0.02em; }
+        .text-balance{ text-wrap: balance; }
+
+        /* Decorative grain */
+        .grain{
+            position: fixed; inset: 0;
+            pointer-events: none;
+            background-image:
+                    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3Cfilter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
+            mix-blend-mode: multiply;
+            opacity: .45;
+        }
+
+        /* Fancy focus */
+        :focus-visible{
+            outline: 3px solid rgba(38,214,176,.65);
+            outline-offset: 3px;
+            border-radius: 12px;
+        }
+
+        /* Reveal */
+        .reveal{
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1);
+        }
+        .reveal.is-in{
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Subtle animated underline */
+        .u-line{
+            background-image: linear-gradient(90deg, rgba(255,79,129,.95), rgba(38,214,176,.95), rgba(109,88,255,.95));
+            background-size: 100% 2px;
+            background-repeat: no-repeat;
+            background-position: 0 100%;
+        }
+
+        /* Button */
+        .btn{
+            position: relative;
+            border: 1px solid rgba(26,29,35,.18);
+            background: rgba(255,255,255,.55);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow:
+                    0 18px 40px rgba(10,12,16,.08),
+                    0 1px 0 rgba(255,255,255,.55) inset;
+            transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+        }
+        .btn:before{
+            content:"";
+            position:absolute; inset:-1px;
+            border-radius: 9999px;
+            padding: 1px;
+            background: linear-gradient(120deg, rgba(255,79,129,.8), rgba(38,214,176,.8), rgba(109,88,255,.8));
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: .6;
+            pointer-events:none;
+        }
+        .btn:hover{
+            transform: translateY(-2px);
+            box-shadow:
+                    0 26px 60px rgba(10,12,16,.12),
+                    0 1px 0 rgba(255,255,255,.6) inset;
+            border-color: rgba(26,29,35,.28);
+            background: rgba(255,255,255,.72);
+        }
+        .btn:active{ transform: translateY(0); }
+
+        /* Section separators (agency-like) */
+        .divider{
+            background:
+                    linear-gradient(90deg,
+                    rgba(26,29,35,.0) 0%,
+                    rgba(26,29,35,.18) 12%,
+                    rgba(26,29,35,.18) 88%,
+                    rgba(26,29,35,.0) 100%);
+            height: 1px;
+        }
+
+        /* Timeline line */
+        .timeline{
+            position: relative;
+        }
+        .timeline:before{
+            content:"";
+            position:absolute;
+            left: 14px;
+            top: 6px;
+            bottom: 6px;
+            width: 2px;
+            background: linear-gradient(180deg, rgba(255,79,129,.65), rgba(38,214,176,.65), rgba(109,88,255,.65));
+            border-radius: 999px;
+            opacity: .55;
+        }
+
+        /* Project thumbnails (no external images) */
+        .thumb{
+            background:
+                    radial-gradient(700px 220px at 10% 20%, rgba(255,79,129,.25), transparent 50%),
+                    radial-gradient(700px 240px at 100% 30%, rgba(38,214,176,.22), transparent 55%),
+                    radial-gradient(500px 260px at 55% 115%, rgba(109,88,255,.22), transparent 55%),
+                    linear-gradient(180deg, rgba(255,255,255,.8), rgba(255,255,255,.55));
+            border: 1px solid rgba(26,29,35,.14);
+            box-shadow:
+                    0 24px 55px rgba(10,12,16,.10),
+                    0 1px 0 rgba(255,255,255,.6) inset;
+        }
+
+        /* Animated cursor halo (for hero) */
+        .halo{
+            position:absolute;
+            inset: -120px;
+            pointer-events:none;
+            background: radial-gradient(260px 260px at var(--mx,50%) var(--my,50%), rgba(38,214,176,.18), transparent 60%);
+            filter: blur(2px);
+            opacity: .9;
+            transition: opacity .25s ease;
+        }
+
+        /* Reduce motion */
+        @media (prefers-reduced-motion: reduce){
+            .reveal{ transition: none; transform: none; }
+            .btn{ transition: none; }
+        }
+    </style>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    container: { center: true, padding: "1.2rem" },
+                    colors: {
+                        ink: "rgb(var(--ink))",
+                        paper: "rgb(var(--paper))",
+                        muted: "rgb(var(--muted))"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="antialiased selection:bg-[rgba(38,214,176,.25)] selection:text-ink">
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Skip link -->
+<a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:text-ink focus:px-4 focus:py-2 focus:rounded-xl focus:shadow-lg">
+    Aller au contenu
+</a>
+
+<!-- Header / Navigation -->
+<header class="sticky top-0 z-50">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <nav class="mt-4 mb-3 flex items-center justify-between rounded-2xl border border-black/10 bg-white/55 backdrop-blur-xl px-4 py-3 shadow-[0_16px_40px_rgba(10,12,16,.08)]">
+            <a href="#hero" class="group inline-flex items-center gap-3">
+          <span class="relative grid place-items-center h-10 w-10 rounded-xl border border-black/10 bg-white/70 shadow-[0_1px_0_rgba(255,255,255,.8)_inset] overflow-hidden">
+            <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true" class="opacity-95">
+              <path d="M6 22c4.5-10 8-12 22-10-4.5 10-8 12-22 10Z" fill="rgba(255,79,129,.30)"/>
+              <path d="M7 18c6-8 10-9 20-7-6 8-10 9-20 7Z" fill="rgba(38,214,176,.28)"/>
+              <path d="M10 24c5-5 9-6 14-5-5 5-9 6-14 5Z" fill="rgba(109,88,255,.25)"/>
+            </svg>
+            <span class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  style="background: radial-gradient(120px 120px at 30% 20%, rgba(255,196,61,.30), transparent 60%);"></span>
+          </span>
+                <div class="leading-tight">
+                    <p class="font-display tracking-tightish text-[15px] sm:text-[16px]">Pierlise Benie Malevo</p>
+                    <p class="text-[12px] text-black/60">Réseaux • Systèmes • Développement web</p>
+                </div>
+            </a>
+
+            <div class="hidden md:flex items-center gap-6 text-[13px]">
+                <a class="hover:opacity-80 transition-opacity" href="#apropos">À propos</a>
+                <a class="hover:opacity-80 transition-opacity" href="#formation">Formation</a>
+                <a class="hover:opacity-80 transition-opacity" href="#experience">Expériences</a>
+                <a class="hover:opacity-80 transition-opacity" href="#competences">Compétences</a>
+                <a class="hover:opacity-80 transition-opacity" href="#projets">Projets</a>
+                <a class="hover:opacity-80 transition-opacity" href="#contact">Contact</a>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button id="themeBtn" class="btn rounded-full px-4 py-2 text-[13px] inline-flex items-center gap-2" type="button" aria-pressed="false">
+                    <span class="inline-block h-2.5 w-2.5 rounded-full" style="background: linear-gradient(90deg, rgba(255,79,129,.9), rgba(38,214,176,.9), rgba(109,88,255,.9))"></span>
+                    <span id="themeLabel">Mode clair</span>
+                </button>
+
+                <button id="menuBtn" class="md:hidden btn rounded-full px-4 py-2 text-[13px]" type="button" aria-expanded="false" aria-controls="mobileMenu">
+                    Menu
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile menu -->
+        <div id="mobileMenu" class="hidden md:hidden mb-4 rounded-2xl border border-black/10 bg-white/60 backdrop-blur-xl px-4 py-3 shadow-[0_16px_40px_rgba(10,12,16,.08)]">
+            <div class="grid grid-cols-2 gap-2 text-[13px]">
+                <a class="rounded-xl px-3 py-2 hover:bg-black/5 transition-colors" href="#apropos">À propos</a>
+                <a class="rounded-xl px-3 py-2 hover:bg-black/5 transition-colors" href="#formation">Formation</a>
+                <a class="rounded-xl px-3 py-2 hover:bg-black/5 transition-colors" href="#experience">Expériences</a>
+                <a class="rounded-xl px-3 py-2 hover:bg-black/5 transition-colors" href="#competences">Compétences</a>
+                <a class="rounded-xl px-3 py-2 hover:bg-black/5 transition-colors" href="#projets">Projets</a>
+                <a class="rounded-xl px-3 py-2 hover:bg-black/5 transition-colors" href="#contact">Contact</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main id="contenu" class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <!-- Section Présentation (Hero) -->
+    <section id="hero" class="relative overflow-hidden pt-6 sm:pt-10 pb-10 sm:pb-14">
+        <div class="relative rounded-[28px] border border-black/10 bg-white/55 backdrop-blur-xl shadow-[0_30px_80px_rgba(10,12,16,.10)] p-6 sm:p-10 lg:p-12">
+            <div class="halo" aria-hidden="true" id="heroHalo"></div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-center">
+                <!-- Texte à côté de la photo -->
+                <div class="lg:col-span-7 flex flex-col justify-center space-y-6">
+                    <h1 class="font-roboto tracking-tightish text-balance mt-5 text-[clamp(2.1rem,4.6vw,4.2rem)] leading-[0.95]">
+                        Développeuse en formation spécialisée en <span class="u-line">réseaux</span>, <span class="u-line">systèmes</span> et <span class="u-line">développement web</span>.
+                    </h1>
+                    <p class="text-lg text-black/70 max-w-xl">
+                        Je conçois et sécurise des solutions numériques performantes, du réseau à l'interface web.
+                    </p>
+
+                    <div class="flex flex-wrap gap-3">
+                        <span class="rounded-full border border-black/10 bg-white/70 px-4 py-2 text-[13px] font-medium">Administration Réseau</span>
+                        <span class="rounded-full border border-black/10 bg-white/70 px-4 py-2 text-[13px] font-medium">Sécurité Système</span>
+                        <span class="rounded-full border border-black/10 bg-white/70 px-4 py-2 text-[13px] font-medium">React</span>
+                        <span class="rounded-full border border-black/10 bg-white/70 px-4 py-2 text-[13px] font-medium">Tailwind CSS</span>
+                        <span class="rounded-full border border-black/10 bg-white/70 px-4 py-2 text-[13px] font-medium">Linux</span>
+                    </div>
+
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#projets" class="btn rounded-full px-6 py-3 text-[14px] font-semibold inline-flex items-center gap-2">
+                            Découvrir mes projets
+                            <span aria-hidden="true">→</span>
+                        </a>
+                        <a href="#contact" class="rounded-full px-6 py-3 text-[14px] border border-black/10 bg-black/5 hover:bg-black/10 transition-colors font-semibold">
+                            Me contacter
+                        </a>
+                    </div>
+
+                    <blockquote class="mt-6 italic text-black/60 text-[13px] max-w-md">
+                        « La créativité, c’est l’intelligence qui s’amuse. » – Albert Einstein
+                    </blockquote>
+                </div>
+
+                <!-- Photo de Pierlise -->
+                <div class="lg:col-span-5 flex flex-col items-center lg:items-end text-center lg:text-right">
+                    <img
+                            src="Image/Image2.jpg"
+                    alt="Photo de Pierlise Benie Malevo"
+                    class="w-44 h-44 sm:w-64 sm:h-64 rounded-full object-cover shadow-[0_28px_70px_rgba(10,12,16,.18)] ring-4 ring-white/70 border border-black/10"
+                    />
+                    <p class="mt-4 text-sm text-black/70 max-w-[200px] leading-relaxed">
+                        Ouverte aux opportunités de stages et de collaborations
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section À propos -->
+    <section id="apropos" class="py-10 sm:py-14">
+        <div class="reveal flex items-end justify-between gap-6 flex-wrap">
+            <h2 class="font-display tracking-tightish text-[clamp(1.6rem,2.6vw,2.2rem)]">À propos</h2>
+            <p class="text-[13px] text-black/60 max-w-xl">
+                Mon parcours, mes motivations et ma vision de l'informatique.
+            </p>
+        </div>
+
+        <div class="mt-7 rounded-[26px] border border-black/10 bg-white/55 backdrop-blur-xl p-6 sm:p-8 shadow-[0_30px_80px_rgba(10,12,16,.08)]">
+            <div class="reveal text-black/80 leading-relaxed space-y-4">
+                <p>
+                    Je suis Pierlise Benie Malevo, étudiante à l'univers professionel, UNIPRO en sigle, passionnée par le monde complexe et fascinant des technologies, de la conception d'interfaces utilisateur à la construction de systèmes robustes et résilients. Actuellement en formation à Dakar, je me dédie à l'apprentissage et à la maîtrise des infrastructures et des applications qui sont le cœur battant de toute organisation moderne.
+                </p>
+                <p>
+                    Mon intérêt pour ce domaine est né de ma curiosité pour le fonctionnement interne des technologies et de ma volonté de construire des systèmes performants et sécurisés. J'aime comprendre comment les données circulent, comment les serveurs communiquent, comment protéger ces échanges contre les menaces, et comment créer des expériences utilisateur fluides et intuitives.
+                </p>
+                <p>
+                    Je suis constamment à la recherche de nouveaux défis et d'opportunités pour appliquer mes connaissances théoriques à des cas concrets. Mon objectif est de contribuer à la mise en place et à la maintenance d'environnements informatiques performants et sécurisés, ainsi qu'au développement d'applications web modernes, en apportant ma rigueur, ma capacité d'analyse et mon esprit d'équipe.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Formation -->
+    <!-- Section Formation -->
+    <section id="formation" class="py-10 sm:py-14">
+        <div class="reveal flex items-end justify-between gap-6 flex-wrap">
+            <h2 class="font-display tracking-tightish text-[clamp(1.6rem,2.6vw,2.2rem)]">Formation</h2>
+            <p class="text-[13px] text-black/60 max-w-xl">
+                Mon parcours académique en informatique.
+            </p>
+        </div>
+
+        <div class="mt-7 rounded-[26px] border border-black/10 bg-white/55 backdrop-blur-xl p-6 sm:p-8 shadow-[0_30px_80px_rgba(10,12,16,.08)]">
+            <ol class="timeline space-y-8">
+                <li class="reveal relative pl-8">
+                    <div class="absolute left-0 top-0 h-4 w-4 rounded-full bg-gradient-to-br from-accentA to-accentB shadow-sm"></div>
+                    <p class="text-[12px] text-black/60">Actuellement (2025 - 2026)</p>
+                    <h3 class="font-display tracking-tightish text-[18px] mt-1">Étudiante en Génie Informatique</h3>
+                    <p class="text-[14px] text-black/80 mt-1">Univers Professionnel, Dakar, Senegal</p>
+                    <ul class="list-disc list-inside text-[13px] text-black/70 mt-2 space-y-1">
+                        <li>Spécialisation en réseaux et systèmes</li>
+                        <li>Dévelopement web : HTML, Tailwind CSS, JavaScript, React</li>
+                        <li>Langage et outils étudiés : Python, Java, C, Git/GitHub</li>
+                        <li>Base de données : SGBDR</li>
+                        <li>Cloud computing : concepts et mise en pratique</li>
+                        <li>Infographie : création de visiels numériques et design d'interfaces</li>
+                    </ul>
+                </li>
+                <li class="reveal relative pl-8">
+                    <div class="absolute left-0 top-0 h-4 w-4 rounded-full bg-gradient-to-br from-accentB to-accentC shadow-sm"></div>
+                    <p class="text-[12px] text-black/60">2021 - 2024</p>
+                    <h3 class="font-display tracking-tightish text-[18px] mt-1">Étudiante en Informatique de Gestion</h3>
+                    <p class="text-[14px] text-black/80 mt-1">Ensup Afrique, Dakar, Senegal</p>
+                    <p class="text-[13px] text-black/70 mt-2">
+                        Acquisition de solides bases en programmation, bases de données, systèmes d'information et gestion de projets informatiques, avec une approche orientée métier.
+                    </p>
+                </li>
+                <li class="reveal relative pl-8">
+                    <div class="absolute left-0 top-0 h-4 w-4 rounded-full bg-gradient-to-br from-accentC to-accentD shadow-sm"></div>
+                    <p class="text-[12px] text-black/60">2020 - 2021</p>
+                    <h3 class="font-display tracking-tightish text-[18px] mt-1">Baccalauréat Scientifique (S)</h3>
+                    <p class="text-[14px] text-black/80 mt-1">Ecole privée La Sandrine, Pointe-Noire, Congo</p>
+                    <p class="text-[13px] text-black/70 mt-2">
+                        Obtention du Baccalauréat renforçant mes bases en mathématiques,logique et sciences pour concevoir des solutions numériques fiables.
+                    </p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- Sections Expériences professionnelles -->
+    <section id="experience" class="py-10 sm:py-14">
+        <div class="reveal flex items-end justify-between gap-6 flex-wrap">
+            <h2 class="font-display tracking-tightish text-[clamp(1.6rem,2.6vw,2.2rem)]">Expériences</h2>
+            <p class="text-[13px] text-black/60 max-w-xl">
+                Mes stages et projets techniques & Lobaratoires en développement, administration système et réseau.
+            </p>
+        </div>
+
+        <div class="mt-7 rounded-[26px] border border-black/10 bg-white/55 backdrop-blur-xl p-6 sm:p-8 shadow-[0_30px_80px_rgba(10,12,16,.08)]">
+            <ol class="timeline space-y-8">
+                <li class="reveal relative pl-8">
+                    <div class="absolute left-0 top-0 h-4 w-4 rounded-full bg-gradient-to-br from-accentA to-accentB shadow-sm"></div>
+                    <p class="text-[12px] text-black/60">Fevrier 2026- En cours</p>
+                    <h3 class="font-display tracking-tightish text-[18px] mt-1">Stage Développeuse Frontend</h3>
+                    <p class="text-[14px] text-black/80 mt-1">Aiglix, Dakar, Senegal</p>
+                    <ul class="list-disc list-inside text-[13px] text-black/70 mt-2 space-y-1">
+                        <li>Développement d'interfaces utilisateur interactives avec React.</li>
+                        <li>Intégration de maquettes Figma en code HTML/CSS (Tailwind CSS).</li>
+                        <li>Participation à l'optimisation de l'expérience utilisateur et à la responsivité des applications.</li>
+                        <li>Collaboration avec l'équipe de développement sur les bonnes pratiques Git/GitHub.</li>
+                    </ul>
+                </li>
+                <li class="reveal relative pl-8">
+                    <div class="absolute left-0 top-0 h-4 w-4 rounded-full bg-gradient-to-br from-accentC to-accentD shadow-sm"></div>
+                    <p class="text-[12px] text-black/60">Juin - Août 2025</p>
+                    <h3 class="font-display tracking-tightish text-[18px] mt-1">Laboratoire Systèmes Linux (Environnement personnel)</h3>
+                    <ul class="list-disc list-inside text-[13px] text-black/70 mt-2 space-y-1">
+                        <li>Installation et configuration de Linux (Ubuntu/Debian)</li>
+                        <li>Gestion des utilisateurs et permissions</li>
+                        <li>Manipulation des commandes Bash</li>
+                        <li>Configuration de services de base</li>
+                        <li>Découverte de la virtualisation</li>
+                    </ul>
+                </li>
+                <li class="reveal relative pl-8">
+                    <div class="absolute left-0 top-0 h-4 w-4 rounded-full bg-gradient-to-br from-accentD to-accentA shadow-sm"></div>
+                    <p class="text-[12px] text-black/60">Avril - Juin 2024</p>
+                    <h3 class="font-display tracking-tightish text-[18px] mt-1">Simulation Réseau (Projet d'apprentissage)</h3>
+                    <ul class="list-disc list-inside text-[13px] text-black/70 mt-2 space-y-1">
+                        <li>Configuration de topologies réseau simples</li>
+                        <li>Mise en place d'adresse IP</li>
+                        <li>Simulation de VLAN</li>
+                        <li>Diagnostic et tests de connectivité</li>
+
+                    </ul>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- Section Compétences -->
+    <section id="competences" class="py-10 sm:py-14">
+        <div class="reveal flex items-end justify-between gap-6 flex-wrap">
+            <h2 class="font-display tracking-tightish text-[clamp(1.6rem,2.6vw,2.2rem)]">Compétences</h2>
+            <p class="text-[13px] text-black/60 max-w-xl">
+                Les outils et technologies que je maîtrise.
+            </p>
+        </div>
+
+        <div class="mt-7 rounded-[26px] border border-black/10 bg-white/55 backdrop-blur-xl p-6 sm:p-8 shadow-[0_30px_80px_rgba(10,12,16,.08)]">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="reveal">
+                    <h3 class="font-display tracking-tightish text-[18px]">Développement web</h3>
+                    <ul class="mt-3 space-y-2 text-[14px] text-black/80">
+                        <li>HTML/CSS/Tailwind CSS</li>
+                        <li>JavaScript/React</li>
+                    </ul>
+                </div>
+                <div class="reveal">
+                    <h3 class="font-display tracking-tightish text-[18px]">Langages de programation</h3>
+                    <ul class="mt-3 space-y-2 text-[14px] text-black/80">
+                        <li>C</li>
+                        <li>Python (en apprentissage)</li>
+                        <li>Java (bases)</li>
+                    </ul>
+                </div>
+                <div class="reveal">
+                    <h3 class="font-display tracking-tightish text-[18px]">Réseaux et systèmes</h3>
+                    <ul class="mt-3 space-y-2 text-[14px] text-black/80">
+                        <li>Linux (Ubuntu,Debian)</li>
+                        <li>Commandes Bash</li>
+                        <li>Bases de l'administration réseaux (VLAN,IP,configuration basique)</li>
+                        <li>Principes de Pentesting (Kali Linux)</li>
+                    </ul>
+                </div>
+                <div class="reveal">
+                    <h3 class="font-display tracking-tightish text-[18px]">Bases de données</h3>
+                    <ul class="mt-3 space-y-2 text-[14px] text-black/80">
+                        <li>SGBDR (MySQL/PostgreSQL)</li>
+                    </ul>
+                </div>
+                <div>
+                <div class="reveal">
+                    <h3 class="font-display tracking-tightish text-[18px]">Outils</h3>
+                    <ul class="mt-3 space-y-2 text-[14px] text-black/80">
+                        <li>Git & GitHub (gestion de versions)</li>
+                        <li>Figma pour (UI/UX)</li>
+                        <li>Infographie : Photoshop/ Canva/ Illustrator</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Projets (minimum 2) -->
+    <section id="projets" class="py-10 sm:py-14">
+        <div class="reveal flex items-end justify-between gap-6 flex-wrap">
+            <h2 class="font-display tracking-tightish text-[clamp(1.6rem,2.6vw,2.2rem)]">Projets</h2>
+            <p class="text-[13px] text-black/60 max-w-xl">
+                Mes réalisations en développement web.
+            </p>
+        </div>
+
+        <div class="mt-7 grid lg:grid-cols-2 gap-6">
+            <!-- Projet 1 : projet banque -->
+            <a href="https://github.com/mpierlisebenie-bot/projet-reseau-entreprise-simule" target="_blank" rel="noopener" class="reveal block rounded-[26px] border border-black/10 bg-white/55 backdrop-blur-xl p-6 sm:p-8 shadow-[0_30px_80px_rgba(10,12,16,.08)] hover:shadow-[0_40px_100px_rgba(10,12,16,.12)] transition-shadow">
+                <div class="thumb h-48 rounded-2xl flex items-center justify-center text-black/60 text-center text-sm">
+                    <p>Illustration du projet banque</p>
+                </div>
+                <h3 class="font-display tracking-tightish text-[18px] mt-6">Technologies : Java, SGBDR (MySQL ou PostgreSQL)</h3>
+                <p class="text-[13px] text-black/70 mt-2">
+                    Développement d’une application bancaire simulée permettant la gestion des comptes clients, transactions et opérations financières.
+                    Application orientée objet avec interface console/Java Swing et gestion des données dans une base SGBDR.
+                </p>
+                <div class="flex flex-wrap gap-2 mt-4">
+                    <span class="rounded-full bg-black/5 px-3 py-1 text-[11px] font-medium">JAVA</span>
+                    <span class="rounded-full bg-black/5 px-3 py-1 text-[11px] font-medium">MySQL</span>
+                </div>
+            </a>
+
+            </a>
+
+            <!-- Projet 3 : Application Web Frontend (inspiré d'Aiglix) -->
+            <a href="https://github.com/mpierlisebenie-bot/projet-app-react-tailwind" target="_blank" rel="noopener" class="reveal block rounded-[26px] border border-black/10 bg-white/55 backdrop-blur-xl p-6 sm:p-8 shadow-[0_30px_80px_rgba(10,12,16,.08)] hover:shadow-[0_40px_100px_rgba(10,12,16,.12)] transition-shadow">
+                <div class="thumb h-48 rounded-2xl flex items-center justify-center text-black/60 text-center text-sm">
+                    <p>Illustration du projet Application Web React/Tailwind</p>
+                </div>
+                <h3 class="font-display tracking-tightish text-[18px] mt-6">Développement d'une Application Web Responsive avec React et Tailwind CSS</h3>
+                <p class="text-[13px] text-black/70 mt-2">
+                    Création d'une application web moderne et responsive, inspirée des principes appris lors de mon stage chez Aiglix. Utilisation de React pour la logique frontend et de Tailwind CSS pour un design rapide et personnalisable.
+                </p>
+                <div class="flex flex-wrap gap-2 mt-4">
+                    <span class="rounded-full bg-black/5 px-3 py-1 text-[11px] font-medium">React</span>
+                    <span class="rounded-full bg-black/5 px-3 py-1 text-[11px] font-medium">Tailwind CSS</span>
+                    <span class="rounded-full bg-black/5 px-3 py-1 text-[11px] font-medium">JavaScript</span>
+                    <span class="rounded-full bg-black/5 px-3 py-1 text-[11px] font-medium">Responsive Design</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Section Contact -->
+    <section id="contact" class="py-10 sm:py-14">
+        <div class="reveal flex items-end justify-between gap-6 flex-wrap">
+            <h2 class="font-display tracking-tightish text-[clamp(1.6rem,2.6vw,2.2rem)]">Contact</h2>
+            <p class="text-[13px] text-black/60 max-w-xl">
+                N'hésitez pas à me contacter pour discuter de projets ou d'opportunités.
+            </p>
+        </div>
+
+        <div class="mt-7 grid lg:grid-cols-12 gap-6">
+            <div class="reveal lg:col-span-5 rounded-[26px] border border-black/10 bg-white/55 backdrop-blur-xl p-6 sm:p-8 shadow-[0_30px_80px_rgba(10,12,16,.08)]">
+                <h3 class="font-display tracking-tightish text-[18px]">Infos</h3>
+
+                <dl class="mt-5 space-y-4 text-[14px]">
+                    <div class="flex items-start justify-between gap-4">
+                        <dt class="text-black/60">Email</dt>
+                        <dd class="text-right"><a class="underline underline-offset-4 hover:opacity-80 transition-opacity" href="mailto:pierlise.malevo@email.com">mpierlisebenie@gmail.com</a></dd>
+                    </div>
+                    <div class="flex items-start justify-between gap-4">
+                        <dt class="text-black/60">Localisation</dt>
+                        <dd class="text-right text-black/80">Dakar, Sénégal</dd>
+                    </div>
+                </dl>
+
+                <!-- Logos réseaux sociaux -->
+                <div class="flex gap-4 mt-6">
+                    <a href="https://github.com/mpierlisebenie-bot" target="_blank" rel="noopener" aria-label="GitHub" class="hover:opacity-80 transition-opacity">
+                        <svg class="w-6 h-6 fill-current text-black" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.083-.73.083-.73 1.205.084 1.84 1.236 1.84 1.236 1.07 1.835 2.807 1.305 3.492.997.108-.775.418-1.305.76-1.605-2.665-.3-5.466-1.335-5.466-5.93 0-1.31.47-2.38 1.236-3.22-.124-.303-.536-1.523.117-3.176 0 0 1.008-.322 3.3 1.23a11.5 11.5 0 013.003-.404c1.02.005 2.045.138 3.003.404 2.29-1.552 3.297-1.23 3.297-1.23.655 1.653.243 2.873.12 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.807 5.625-5.48 5.92.43.37.823 1.1.823 2.22 0 1.606-.015 2.896-.015 3.286 0 .32.216.694.825.576C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/>
+                        </svg>
+                    </a>
+                    <a href="https://linkedin.com/in/pierlise-benie-malevo" target="_blank" rel="noopener" aria-label="LinkedIn" class="hover:opacity-80 transition-opacity">
+                        <svg class="w-6 h-6 fill-current text-blue-700" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.352V9h3.414v1.561h.049c.476-.9 1.637-1.852 3.368-1.852 3.602 0 4.268 2.37 4.268 5.455v6.288zM5.337 7.433a2.07 2.07 0 11-.001-4.139 2.07 2.07 0 010 4.139zm1.777 13.019H3.56V9h3.554v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.226.792 24 1.771 24h20.451C23.2 24 24 23.226 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <div class="mt-6 divider"></div>
+
+                <p class="mt-6 text-[13px] text-black/70 leading-relaxed">
+                    Disponible pour discuter d'opportunités de stage, de projets collaboratifs ou d'échanges sur les dernières avancées en IT à Dakar et au-delà.
+                </p>
+            </div>
+
+            <div class="reveal lg:col-span-7 rounded-[26px] border border-black/10 bg-white/55 backdrop-blur-xl p-6 sm:p-8 shadow-[0_30px_80px_rgba(10,12,16,.08)]">
+                <form id="contactForm" class="space-y-4" novalidate>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="prenom" class="text-[12px] text-black/60">Prénom</label>
+                            <input id="prenom" name="prenom" autocomplete="given-name" required
+                                   class="mt-2 w-full rounded-2xl border border-black/10 bg-white/70 px-4 py-3 text-[14px] focus:border-black/20"
+                                   type="text" placeholder="Pierlise" />
+                        </div>
+                        <div>
+                            <label for="nom" class="text-[12px] text-black/60">Nom</label>
+                            <input id="nom" name="nom" autocomplete="family-name" required
+                                   class="mt-2 w-full rounded-2xl border border-black/10 bg-white/70 px-4 py-3 text-[14px] focus:border-black/20"
+                                   type="text" placeholder="Malevo" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="email" class="text-[12px] text-black/60">Email</label>
+                        <input id="email" name="email" autocomplete="email" required
+                               class="mt-2 w-full rounded-2xl border border-black/10 bg-white/70 px-4 py-3 text-[14px] focus:border-black/20"
+                               type="email" placeholder="pierlise.malevo@email.com" />
+                    </div>
+
+                    <div>
+                        <label for="message" class="text-[12px] text-black/60">Message</label>
+                        <textarea id="message" name="message" rows="5" required
+                                  class="mt-2 w-full rounded-2xl border border-black/10 bg-white/70 px-4 py-3 text-[14px] focus:border-black/20"
+                                  placeholder="Bonjour Pierlise, j'aimerais discuter d'un projet de réseau sécurisé ou d'une application web à Dakar..."></textarea>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <p id="formHint" class="text-[12px] text-black/55">
+                            Formulaire démo: affiche une confirmation (pas d’envoi réel).
+                        </p>
+                        <button class="btn rounded-full px-6 py-3 text-[13px]" type="submit">
+                            Envoyer
+                        </button>
+                    </div>
+
+                    <p id="formStatus" class="hidden text-[13px] rounded-2xl border border-black/10 bg-white/70 px-4 py-3"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="pb-12 pt-6">
+    <div class="divider mb-6"></div>
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+        <div>
+            <p class="font-display tracking-tightish">Pierlise Benie Malevo</p>
+            <p class="text-[12px] text-black/60 mt-1">
+                © <span id="year"></span> — Portfolio Réseaux, Systèmes & Développement web. Construit avec HTML • Tailwind • JS.
+            </p>
+        </div>
+
+        <div class="flex flex-wrap gap-4">
+            <a href="#hero" class="rounded-full border border-black/10 bg-white/60 px-4 py-2 text-[12px] hover:bg-white/80 transition-colors">
+                Haut de page
+            </a>
+            <a href="https://github.com/mpierlisebenie-bot" target="_blank" rel="noopener" aria-label="GitHub" class="rounded-full border border-black/10 bg-white/60 px-4 py-2 text-[12px] hover:bg-white/80 transition-colors flex items-center gap-2">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.083-.73.083-.73 1.205.084 1.84 1.236 1.84 1.236 1.07 1.835 2.807 1.305 3.492.997.108-.775.418-1.305.76-1.605-2.665-.3-5.466-1.335-5.466-5.93 0-1.31.47-2.38 1.236-3.22-.124-.303-.536-1.523.117-3.176 0 0 1.008-.322 3.3 1.23a11.5 11.5 0 013.003-.404c1.02.005 2.045.138 3.003.404 2.29-1.552 3.297-1.23 3.297-1.23.655 1.653.243 2.873.12 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.807 5.625-5.48 5.92.43.37.823 1.1.823 2.22 0 1.606-.015 2.896-.015 3.286 0 .32.216.694.825.576C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/>
+                </svg>
+                GitHub
+            </a>
+            <a href="https://linkedin.com/in/pierlise-benie-malevo" target="_blank" rel="noopener" aria-label="LinkedIn" class="rounded-full border border-black/10 bg-white/60 px-4 py-2 text-[12px] hover:bg-white/80 transition-colors flex items-center gap-2">
+                <svg class="w-5 h-5 fill-current text-blue-700" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.352V9h3.414v1.561h.049c.476-.9 1.637-1.852 3.368-1.852 3.602 0 4.268 2.37 4.268 5.455v6.288zM5.337 7.433a2.07 2.07 0 11-.001-4.139 2.07 2.07 0 010 4.139zm1.777 13.019H3.56V9h3.554v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.226.792 24 1.771 24h20.451C23.2 24 24 23.226 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/>
+                </svg>
+                LinkedIn
+            </a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener("click", () => {
+            const isOpen = menuBtn.getAttribute("aria-expanded") === "true";
+            menuBtn.setAttribute("aria-expanded", String(!isOpen));
+            mobileMenu.classList.toggle("hidden");
+        });
+
+        mobileMenu.querySelectorAll('a[href^="#"]').forEach((a) => {
+            a.addEventListener("click", () => {
+                mobileMenu.classList.add("hidden");
+                menuBtn.setAttribute("aria-expanded", "false");
+            });
+        });
+    }
+
+    // Reveal on scroll
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const revealEls = Array.from(document.querySelectorAll(".reveal"));
+
+    if (!prefersReduced && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-in");
+                        io.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+        );
+
+        revealEls.forEach((el, i) => {
+            el.style.transitionDelay = `${Math.min(i * 70, 420)}ms`;
+            io.observe(el);
+        });
+    } else {
+        revealEls.forEach((el) => el.classList.add("is-in"));
+    }
+
+    // Hero halo follows mouse
+    const halo = document.getElementById("heroHalo");
+    const hero = document.getElementById("hero");
+    if (halo && hero && !prefersReduced) {
+        const setPos = (x, y) => {
+            halo.style.setProperty("--mx", x + "%");
+            halo.style.setProperty("--my", y + "%");
+        };
+        const onMove = (e) => {
+            const rect = hero.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width;
+            const py = (e.clientY - rect.top) / rect.height;
+            setPos(Math.max(0, Math.min(100, px * 100)), Math.max(0, Math.min(100, py * 100)));
+        };
+        hero.addEventListener("mousemove", onMove);
+        hero.addEventListener("mouseleave", () => (halo.style.opacity = 0.35));
+        hero.addEventListener("mouseenter", () => (halo.style.opacity = 0.95));
+        setPos(38, 28);
+    }
+
+    // Theme toggle (light / "ink" dark)
+    const themeBtn = document.getElementById("themeBtn");
+    const themeLabel = document.getElementById("themeLabel");
+
+    const applyTheme = (mode) => {
+        const root = document.documentElement;
+        if (mode === "dark") {
+            document.body.style.background =
+                "radial-gradient(1200px 800px at 10% -10%, rgba(255,79,129,.18), transparent 55%)," +
+                "radial-gradient(900px 700px at 105% 10%, rgba(38,214,176,.16), transparent 55%)," +
+                "radial-gradient(900px 700px at 40% 105%, rgba(109,88,255,.16), transparent 55%)," +
+                "linear-gradient(180deg, rgba(10,12,16,1) 0%, rgba(12,14,18,1) 40%, rgba(10,12,16,1) 100%)";
+
+            root.style.setProperty("--ink", "245 247 252");
+            root.style.setProperty("--paper", "10 12 16");
+            root.style.setProperty("--muted", "170 178 190");
+            root.style.setProperty("--line", "245 247 252");
+
+            themeBtn?.setAttribute("aria-pressed", "true");
+            if (themeLabel) themeLabel.textContent = "Mode sombre";
+        } else {
+            document.body.style.background =
+                "radial-gradient(1200px 800px at 10% -10%, rgba(255,79,129,.16), transparent 55%)," +
+                "radial-gradient(900px 700px at 105% 10%, rgba(38,214,176,.15), transparent 55%)," +
+                "radial-gradient(900px 700px at 40% 105%, rgba(109,88,255,.14), transparent 55%)," +
+                "linear-gradient(180deg, rgba(250,248,244,1) 0%, rgba(248,246,241,1) 40%, rgba(250,248,244,1) 100%)";
+
+            root.style.setProperty("--ink", "10 12 16");
+            root.style.setProperty("--paper", "250 248 244");
+            root.style.setProperty("--muted", "120 128 140");
+            root.style.setProperty("--line", "26 29 35");
+
+            themeBtn?.setAttribute("aria-pressed", "false");
+            if (themeLabel) themeLabel.textContent = "Mode clair";
+        }
+        localStorage.setItem("theme", mode);
+    };
+
+    const saved = localStorage.getItem("theme");
+    if (saved) applyTheme(saved);
+
+    themeBtn?.addEventListener("click", () => {
+        const current = localStorage.getItem("theme") || "light";
+        applyTheme(current === "light" ? "dark" : "light");
+    });
+
+    // Contact form demo behavior
+    const form = document.getElementById("contactForm");
+    const status = document.getElementById("formStatus");
+
+    form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!status) return;
+
+        const data = new FormData(form);
+        const prenom = String(data.get("prenom") || "").trim();
+        const email = String(data.get("email") || "").trim();
+        const msg = String(data.get("message") || "").trim();
+
+        if (!prenom || !email || !msg) {
+            status.className = "text-[13px] rounded-2xl border border-black/10 bg-white/70 px-4 py-3 text-black/80";
+            status.textContent = "Merci de remplir au moins: prénom, email et message.";
+            status.classList.remove("hidden");
+            return;
+        }
+
+        status.className = "text-[13px] rounded-2xl border border-black/10 bg-white/70 px-4 py-3 text-black/80";
+        status.textContent = `Message prêt à être envoyé. (Démo) Merci ${prenom} — je reviens vers toi bientôt !`;
+        status.classList.remove("hidden");
+        form.reset();
+    });
+
+    // Footer year
+    document.getElementById("year").textContent = String(new Date().getFullYear());
+</script>
+</body>
+</html>
